@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT'S YOUR BIRTHDAY!! 🎂</title>
+<meta name="description" content="A tiny birthday website, made just for you.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════════════════════════
+   EASY EDIT ZONE — change colors here (light-blue theme)
+   ════════════════════════════════════════════════════════════ */
+:root {
+  --sky-top:    #e8f6ff;   /* top of the background gradient   */
+  --sky-bottom: #bfe3fa;   /* bottom of the background gradient */
+  --accent:     #58b8e8;   /* main light-blue accent            */
+  --accent-deep:#2f89c4;   /* darker blue for borders/text      */
+  --ink:        #29506b;   /* main text color                   */
+  --ink-soft:   #4b7fa5;   /* softer text color                 */
+  --gold:       #ffd166;   /* candle flame / tiny warm accents  */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100vh;
+  font-family: 'Quicksand', 'Trebuchet MS', sans-serif;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%) fixed;
+  overflow-x: hidden;
+}
+
+main {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0 22px 60px;
+}
+
+/* ── sky decorations ─────────────────────────────────────── */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cloud {
+  position: absolute;
+  width: 110px;
+  height: 34px;
+  background: #fff;
+  border-radius: 20px;
+  opacity: .85;
+  box-shadow: 0 6px 18px rgba(88, 184, 232, .18);
+  animation: drift linear infinite;
+}
+.cloud::before, .cloud::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+}
+.cloud::before { width: 46px; height: 46px; top: -22px; left: 15px; }
+.cloud::after  { width: 34px; height: 34px; top: -15px; right: 16px; }
+
+@keyframes drift {
+  from { transform: translateX(-160px); }
+  to   { transform: translateX(calc(100vw + 160px)); }
+}
+
+.floater {
+  position: absolute;
+  bottom: -50px;
+  opacity: 0;
+  animation: floatUp linear infinite;
+}
+@keyframes floatUp {
+  0%   { transform: translateY(0) rotate(-6deg);  opacity: 0; }
+  10%  { opacity: .85; }
+  90%  { opacity: .6; }
+  100% { transform: translateY(-110vh) rotate(9deg); opacity: 0; }
+}
+
+/* ── hero ─────────────────────────────────────────────────── */
+.hero {
+  min-height: 72vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-top: 30px;
+}
+
+.headline {
+  font-size: clamp(2.5rem, 9vw, 4.4rem);
+  font-weight: 700;
+  letter-spacing: .01em;
+  line-height: 1.08;
+  color: #fff;
+  text-shadow: 0 3px 0 #7cc7f0, 0 10px 26px rgba(88, 184, 232, .5);
+  transform: rotate(-2deg);
+}
+.headline span {
+  display: inline-block;
+  animation: popIn .7s cubic-bezier(.2, 1.6, .4, 1) backwards;
+}
+.headline span:nth-child(1) { animation-delay: .05s; }
+.headline span:nth-child(2) { animation-delay: .2s; }
+.headline span:nth-child(3) { animation-delay: .38s; }
+
+@keyframes popIn {
+  from { transform: scale(.3) rotate(-10deg); opacity: 0; }
+  to   { transform: scale(1) rotate(0);       opacity: 1; }
+}
+
+.badge {
+  margin-top: 18px;
+  padding: 8px 18px;
+  background: #fff;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: .95rem;
+  color: var(--accent-deep);
+  box-shadow: 0 6px 16px rgba(88, 184, 232, .25);
+  animation: bob 2.4s ease-in-out infinite;
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+/* ── envelope ─────────────────────────────────────────────── */
+.envelope {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 0 auto;
+  padding: 26px 44px;
+  background: #fff;
+  border: none;
+  border-radius: 26px;
+  cursor: pointer;
+  box-shadow: 0 14px 34px rgba(47, 137, 196, .28);
+  animation: wiggle 2.4s ease-in-out infinite;
+  transition: box-shadow .2s;
+}
+.envelope:hover { box-shadow: 0 18px 44px rgba(47, 137, 196, .4); }
+.env-emoji { font-size: 52px; line-height: 1; }
+.env-label {
+  font-family: 'Caveat', cursive;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-2deg); }
+  50%      { transform: rotate(2deg); }
+}
+.envelope.gone { animation: envOut .4s ease forwards; pointer-events: none; }
+@keyframes envOut {
+  to { transform: scale(.5) rotate(10deg); opacity: 0; }
+}
+
+/* ── letter ───────────────────────────────────────────────── */
+.letter-zone { min-height: 200px; margin-top: 40px; }
+
+.letter {
+  position: relative;
+  margin-top: 34px;
+  background: #fffdf8;
+  border-radius: 16px;
+  padding: 40px 32px 30px;
+  box-shadow: 0 18px 44px rgba(47, 137, 196, .22);
+  background-image: repeating-linear-gradient(
+    transparent 0 30px, #e3f1fb 30px 31px);
+  opacity: 0;
+  transform: scale(.85) translateY(24px);
+  transition: opacity .5s ease, transform .55s cubic-bezier(.2, 1.4, .4, 1);
+}
+.letter.open { opacity: 1; transform: none; }
+
+.tape {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 120px;
+  height: 27px;
+  background: rgba(122, 199, 240, .55);
+  border-radius: 4px;
+}
+
+.letter p {
+  font-family: 'Caveat', cursive;
+  font-size: 1.45rem;
+  line-height: 31px;
+  color: #33566e;
+}
+
+/* placeholder box — she must never see this; replace it! */
+.letter-placeholder {
+  border: 2px dashed #9ecff0;
+  background: #f2faff;
+  border-radius: 12px;
+  padding: 16px 18px;
+  font-family: 'Quicksand', sans-serif !important;
+  font-size: .95rem !important;
+  line-height: 1.55 !important;
+  color: var(--ink-soft) !important;
+}
+
+.signature {
+  margin-top: 26px;
+  text-align: right;
+  font-size: 1.8rem !important;
+  font-weight: 700;
+}
+.signature span { font-size: 1.25rem; font-weight: 600; color: var(--ink-soft); }
+
+/* ── cake ─────────────────────────────────────────────────── */
+.cake-zone {
+  margin-top: 90px;
+  text-align: center;
+}
+.cake-title {
+  font-family: 'Caveat', cursive;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 30px;
+}
+
+.cake {
+  position: relative;
+  width: 210px;
+  height: 165px;
+  margin: 0 auto 26px;
+}
+
+.plate {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 210px;
+  height: 18px;
+  background: #cfe8f8;
+  border-radius: 50%;
+  box-shadow: inset 0 3px 0 #b5d9ee;
+}
+
+.layer {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 152px;
+  height: 56px;
+  background: #a8d8f5;
+  border-radius: 10px 10px 16px 16px;
+}
+.age-num {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.7rem;
+  color: #fff;
+  text-shadow: 0 2px 0 #7cc7f0;
+  padding-bottom: 6px;
+}
+
+.frosting {
+  position: absolute;
+  bottom: 62px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 158px;
+  height: 30px;
+  background: #fff;
+  border-radius: 12px 12px 4px 4px;
+}
+.frosting::before {          /* drips */
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 12px;
+  background-image: radial-gradient(circle 7px at 10px -1px, #fff 97%, transparent);
+  background-size: 24px 12px;
+  background-repeat: repeat-x;
+}
+.spr {
+  position: absolute;
+  width: 7px;
+  height: 4px;
+  border-radius: 3px;
+  top: 8px;
+}
+.spr:nth-child(1) { left: 22px;  background: var(--gold);    transform: rotate(25deg); }
+.spr:nth-child(2) { left: 52px;  background: #ff9db8;        transform: rotate(-15deg); top: 16px; }
+.spr:nth-child(3) { left: 84px;  background: var(--accent);  transform: rotate(40deg); }
+.spr:nth-child(4) { left: 112px; background: var(--gold);    transform: rotate(-30deg); top: 15px; }
+.spr:nth-child(5) { left: 134px; background: #ff9db8;        transform: rotate(15deg); }
+
+.candle {
+  position: absolute;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 9px;
+  height: 27px;
+  background: repeating-linear-gradient(45deg, #7cc7f0 0 4px, #fff 4px 8px);
+  border-radius: 3px;
+}
+.candle::after {             /* wick */
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 6px;
+  background: #6b4f3a;
+}
+
+.flame {
+  position: absolute;
+  bottom: 116px;
+  left: 50%;
+  margin-left: -7px;
+  width: 14px;
+  height: 21px;
+  background: radial-gradient(#fff7d6 12%, var(--gold) 48%, #ff9d5c 82%);
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  transform-origin: 50% 100%;
+  animation: flicker .38s ease-in-out infinite alternate;
+  box-shadow: 0 0 20px 5px rgba(255, 209, 102, .55);
+  transition: transform .35s ease, opacity .35s ease, box-shadow .35s ease;
+}
+.flame.out {
+  animation: none;
+  transform: scale(.05);
+  opacity: 0;
+  box-shadow: none;
+}
+.flame.wobble { animation: flameWobble .14s linear infinite; }
+@keyframes flameWobble {
+  0%, 100% { transform: scale(1) rotate(0); }
+  25%      { transform: scale(.82, .9) rotate(-9deg); }
+  75%      { transform: scale(.9, .78) rotate(9deg); }
+}
+@keyframes flicker {
+  from { transform: scale(1) rotate(-2deg); }
+  to   { transform: scale(1.08, .94) rotate(3deg); }
+}
+
+.smoke {
+  position: absolute;
+  bottom: 122px;
+  left: 50%;
+  margin-left: -5px;
+  width: 10px;
+  height: 10px;
+  background: rgba(150, 163, 175, .55);
+  border-radius: 50%;
+  filter: blur(3px);
+  opacity: 0;
+  pointer-events: none;
+}
+.smoke.show { animation: smokeRise 1.3s ease-out forwards; }
+@keyframes smokeRise {
+  0%   { opacity: 0; transform: translateY(4px) scale(.6); }
+  30%  { opacity: .75; }
+  100% { opacity: 0; transform: translateY(-30px) scale(1.6); }
+}
+
+.gust {
+  position: absolute;
+  bottom: 104px;
+  left: 2px;
+  font-size: 15px;
+  opacity: 0;
+  pointer-events: none;
+  animation: gustFly .7s ease-out forwards;
+}
+@keyframes gustFly {
+  0%   { transform: translate(0, 4px) scale(.8); opacity: 0; }
+  20%  { opacity: .85; }
+  100% { transform: translate(90px, -8px) scale(1.15); opacity: 0; }
+}
+
+#blowBtn {
+  padding: 13px 36px;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(88, 184, 232, .45);
+  transition: transform .15s, opacity .3s, box-shadow .3s;
+}
+#blowBtn:hover:not(:disabled) { transform: translateY(-3px); }
+#blowBtn:active { transform: scale(.94); }
+
+/* ── tap heart + confetti (spawned by JS) ─────────────────── */
+.tap-heart {
+  position: fixed;
+  z-index: 999;
+  font-size: 13px;
+  pointer-events: none;
+  animation: tapPop 1s ease-out forwards;
+}
+@keyframes tapPop {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(.4); }
+  22%  { opacity: 1; transform: translate(-50%, -80%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -130%) scale(.9); }
+}
+
+.confetti {
+  position: fixed;
+  z-index: 998;
+  border-radius: 2px;
+  pointer-events: none;
+  animation: confettiFly 1.5s ease-out forwards;
+}
+@keyframes confettiFly {
+  0%   { transform: translate(0, 0) rotate(0); opacity: 1; }
+  100% { transform: translate(var(--dx), calc(var(--dy) + 320px)) rotate(var(--rot)); opacity: 0; }
+}
+
+/* ── small screens & reduced motion ───────────────────────── */
+@media (max-width: 420px) {
+  .envelope { padding: 22px 34px; }
+  .letter { padding: 36px 22px 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<div class="sky" aria-hidden="true">
+  <div class="cloud" style="top: 9%;  animation-duration: 52s; scale: 1.1;"></div>
+  <div class="cloud" style="top: 22%; animation-duration: 74s; scale: .8;  opacity: .7;"></div>
+  <div class="cloud" style="top: 48%; animation-duration: 95s; scale: 1.3; opacity: .5;"></div>
+  <div class="cloud" style="top: 68%; animation-duration: 63s; scale: .7;  opacity: .6;"></div>
+</div>
+
+<main>
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <header class="hero">
+    <h1 class="headline">
+      <span>IT'S</span> <span>YOUR</span><br>
+      <span>BIRTHDAY!!</span>
+    </h1>
+    <div class="badge">Level 15 unlocked</div>
+  </header>
+
+  <!-- ═══════════ ENVELOPE + LETTER ═══════════ -->
+  <section class="letter-zone">
+    <button id="envelope" class="envelope" aria-label="Open the letter">
+      <span class="env-emoji">📬</span>
+      <span class="env-label">tap to open your letter</span>
+    </button>
+
+    <article id="letter" class="letter" hidden>
+      <div class="tape" aria-hidden="true"></div>
+
+      <!-- ══════════════════════════════════════════════════════════
+           ✏️  WRITE YOUR LETTER HERE
+           Replace the placeholder box below with your own paragraphs.
+           Each new paragraph = one <p>your text goes here</p>
+           (search for "WRITE YOUR LETTER HERE" to find this spot again)
+           ══════════════════════════════════════════════════════════ -->
+      <div class="letter-placeholder">
+        <p>✏️ <strong>Your letter goes here.</strong></p>
+        <p>Open this file in any text editor (even Notepad), press Ctrl+F and
+        search for <strong>WRITE YOUR LETTER HERE</strong>, then replace this
+        box with your paragraphs. Each new paragraph = one
+        <strong>&lt;p&gt;your text&lt;/p&gt;</strong>.</p>
+      </div>
+      <!-- ══════════ end of the letter area ══════════ -->
+
+      <p class="signature">— your friend<br>
+        <span>(the absolutely boring but caring one)</span>
+      </p>
+    </article>
+  </section>
+
+  <!-- ═══════════ CAKE ═══════════ -->
+  <section class="cake-zone">
+    <h2 class="cake-title">now, the important part:</h2>
+
+    <div class="cake" aria-hidden="true">
+      <div class="flame" id="flame"></div>
+      <div class="smoke" id="smoke"></div>
+      <div class="candle"></div>
+      <div class="frosting">
+        <span class="spr"></span><span class="spr"></span><span class="spr"></span>
+        <span class="spr"></span><span class="spr"></span>
+      </div>
+      <div class="layer"><span class="age-num">15</span></div>
+      <div class="plate"></div>
+    </div>
+
+    <button id="blowBtn">💨 blow!</button>
+  </section>
+
+</main>
+
+<script>
+/* ═══════════ floating hearts / sparkles in the sky ═══════════ */
+(function () {
+  var sky = document.querySelector('.sky');
+  var emojis = ['💙', '🤍', '✨', '🫧', '🎈', '💙', '✨'];
+  for (var i = 0; i < 14; i++) {
+    var f = document.createElement('span');
+    f.className = 'floater';
+    f.textContent = emojis[i % emojis.length];
+    f.style.left = (Math.random() * 96 + 2) + 'vw';
+    f.style.fontSize = (12 + Math.random() * 16) + 'px';
+    f.style.animationDuration = (9 + Math.random() * 9) + 's';
+    f.style.animationDelay = (-Math.random() * 14) + 's';
+    sky.appendChild(f);
+  }
+})();
+
+/* ═══════════ tiny heart pops up for ~1s where she taps ═══════════ */
+document.addEventListener('pointerdown', function (e) {
+  var h = document.createElement('span');
+  h.className = 'tap-heart';
+  h.textContent = Math.random() < 0.72 ? '💙' : '🤍';
+  h.style.left = e.clientX + 'px';
+  h.style.top = e.clientY + 'px';
+  document.body.appendChild(h);
+  h.addEventListener('animationend', function () { h.remove(); });
+});
+
+/* ═══════════ confetti burst ═══════════ */
+function burst(x, y, n) {
+  var colors = ['#58b8e8', '#a8dcf7', '#ffffff', '#ffd166', '#ff9db8'];
+  for (var i = 0; i < (n || 60); i++) {
+    var p = document.createElement('span');
+    p.className = 'confetti';
+    p.style.left = x + 'px';
+    p.style.top = y + 'px';
+    p.style.background = colors[i % colors.length];
+    var size = 5 + Math.random() * 5;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.setProperty('--dx', ((Math.random() - 0.5) * 280) + 'px');
+    p.style.setProperty('--dy', (-140 - Math.random() * 170) + 'px');
+    p.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+    document.body.appendChild(p);
+    setTimeout(function (el) { return function () { el.remove(); }; }(p), 1600);
+  }
+}
+
+/* ═══════════ envelope → letter ═══════════ */
+var envelope = document.getElementById('envelope');
+var letter = document.getElementById('letter');
+
+envelope.addEventListener('click', function () {
+  var r = envelope.getBoundingClientRect();
+  burst(r.left + r.width / 2, r.top + r.height / 2, 70);
+  envelope.classList.add('gone');
+  setTimeout(function () { envelope.remove(); }, 420);
+  letter.hidden = false;
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () { letter.classList.add('open'); });
+  });
+  setTimeout(function () {
+    letter.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 380);
+});
+
+/* ═══════════ blow the candle ═══════════
+   Refreshing the page relights the candle — that's on purpose. */
+var blowBtn = document.getElementById('blowBtn');
+var flame = document.getElementById('flame');
+var smoke = document.getElementById('smoke');
+var cake = document.querySelector('.cake');
+
+/* two small air puffs fly in from the side, toward the flame */
+function spawnGusts() {
+  for (var i = 0; i < 2; i++) {
+    (function (d) {
+      var g = document.createElement('span');
+      g.className = 'gust';
+      g.textContent = '💨';
+      g.style.animationDelay = (d * 0.14) + 's';
+      cake.appendChild(g);
+      setTimeout(function () { g.remove(); }, 1000);
+    })(i);
+  }
+}
+
+/* pressable as many times as you like — every press makes air;
+   if the candle is lit, that press blows it out */
+blowBtn.addEventListener('click', function () {
+  spawnGusts();
+
+  if (!flame.classList.contains('out')) {
+    setTimeout(function () { flame.classList.add('wobble'); }, 380);
+    setTimeout(function () {
+      flame.classList.remove('wobble');
+      flame.classList.add('out');
+      smoke.classList.add('show');
+      var r = flame.getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + r.height / 2, 26);
+    }, 680);
+  }
+});
+</script>
+
+</body>
+</html>
