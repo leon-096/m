@@ -206,6 +206,11 @@ main {
   font-size: 1.45rem;
   line-height: 31px;
   color: #33566e;
+  margin-bottom: 31px;   /* one blank ruled line between paragraphs */
+}
+.letter p.sec {
+  margin-top: 62px;      /* extra breathing room before section titles */
+  font-size: 1.6rem;
 }
 
 /* placeholder box — she must never see this; replace it! */
@@ -420,6 +425,20 @@ main {
 #blowBtn:hover:not(:disabled) { transform: translateY(-3px); }
 #blowBtn:active { transform: scale(.94); }
 
+/* ── birthday pop (appears once, when the flame is blown out) ── */
+.bday-pop {
+  margin-top: 28px;
+  font-family: 'Caveat', cursive;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--accent-deep);
+  text-shadow: 0 2px 0 rgba(255, 255, 255, .85), 0 8px 20px rgba(88, 184, 232, .45);
+  opacity: 0;
+  transform: scale(.4) rotate(-6deg);
+  transition: opacity .4s ease, transform .55s cubic-bezier(.2, 1.6, .4, 1);
+}
+.bday-pop.show { opacity: 1; transform: none; }
+
 /* ── tap heart + confetti (spawned by JS) ─────────────────── */
 .tap-heart {
   position: fixed;
@@ -498,13 +517,39 @@ main {
            Each new paragraph = one <p>your text goes here</p>
            (search for "WRITE YOUR LETTER HERE" to find this spot again)
            ══════════════════════════════════════════════════════════ -->
-      <div class="letter-placeholder">
-        <p>✏️ <strong>Your letter goes here.</strong></p>
-        <p>Open this file in any text editor (even Notepad), press Ctrl+F and
-        search for <strong>WRITE YOUR LETTER HERE</strong>, then replace this
-        box with your paragraphs. Each new paragraph = one
-        <strong>&lt;p&gt;your text&lt;/p&gt;</strong>.</p>
-      </div>
+      <p><strong>HAPPY BIRTHDAYYYYYYYY</strong></p>
+      <p>Level 15 unlocked... Guess what's new. Absolutely nothing, just.. the amount of pain gets increased...</p>
+      <p>Anyways, Yk, i'm a boring guy so i'm not good at this kinda thing(talking) but I'll try my best.</p>
+      <p>So, I was thinking about just wishing you on your birthday through texts... but.. you deserve way more than that. Even, what i built now isn't worthy of being a birthday gift... And.. I couldn't afford a gift so i made u this, hope you'll like it.</p>
+      <p>Our friendship started in a very weird way... Let's not talk about that. I literally have no idea what to say...</p>
+      <p>I can yap about almost anything with you and... whenever I have any girl related issues, the first person that comes to my mind is you.</p>
+      <p>ok, this is getting boring... Let's try to make it a bit better.</p>
+      <p class="sec"><strong>Reasons why you are an amazing person:</strong></p>
+      <p>1. You read books. (I don't even need to explain why this comes first)</p>
+      <p>2. You actually listen to what I say (even tho u make fun of me all the time)</p>
+      <p>3. You're kind (not sure if it's true tho)</p>
+      <p>4. You're weird</p>
+      <p>5. You're strong... Mentally... Very strong (I respect it, keep it up)</p>
+      <p>6. You're pretty (Just saying this as formalities ig)</p>
+      <p>7. You're not boring</p>
+      <p>Ok ok, so many good stuff... Now let's get to the bad part.. hehe</p>
+      <p class="sec"><strong>Reasons why I hate you: (Don't take it seriously btw)</strong></p>
+      <p>1. Sometimes you leave me on seen</p>
+      <p>2. You reply late</p>
+      <p>3. You remember every single one of the embarrassing stuff I said about myself</p>
+      <p>4. You almost never take my side</p>
+      <p>5. You called me boring (I know I am)</p>
+      <p>6. You're literally the worst person ever (you're not)</p>
+      <p>Anyways, onek kichu bollam... Happy Birthday...</p>
+      <p>Slowly mrittur dike egiye jaccho tumi...</p>
+      <p>Btw, Idk if i'll even be helpful.. But if you ever need any help, just ask me and i'll try my best to help you. Well... Atleast i can help u with studies(except for bgs and bangla)</p>
+      <p>Tomar ei pura letter ta porte i guess 3 or 4 minutes lagte pare... but.. amr eta likhte time lagse aro beshi, I hope you'll appreciate the effort even tho it's not that good.</p>
+      <p>But.. I'm sad... Birthday party te invite dila na, come on, just a slice of cake was enough to satisfy me.</p>
+      <p>Anyways, i'm not good with this kinda stuff so please forgive my mistakes in this letter and... Goodluck.</p>
+      <p>Happy 15th Birthday! May this year bring you lots and lots of joy and happiness. Stay strong, don't give up... and.. Never lose hope. ok?</p>
+      <p>You actually deserve way more than this, next year, i hope i can give you something even better.</p>
+      <p>Thank you very much for being a great friend.</p>
+      <p>This website will stay... Forever... May our bond stays as well.</p>
       <!-- ══════════ end of the letter area ══════════ -->
 
       <p class="signature">— your friend<br>
@@ -530,6 +575,7 @@ main {
     </div>
 
     <button id="blowBtn">💨 blow!</button>
+    <p id="birthdayPop" class="bday-pop" hidden>✨ Happy Birthday! ✨</p>
   </section>
 
 </main>
@@ -595,9 +641,6 @@ envelope.addEventListener('click', function () {
   requestAnimationFrame(function () {
     requestAnimationFrame(function () { letter.classList.add('open'); });
   });
-  setTimeout(function () {
-    letter.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }, 380);
 });
 
 /* ═══════════ blow the candle ═══════════
@@ -606,6 +649,8 @@ var blowBtn = document.getElementById('blowBtn');
 var flame = document.getElementById('flame');
 var smoke = document.getElementById('smoke');
 var cake = document.querySelector('.cake');
+var bdayPop = document.getElementById('birthdayPop');
+var popped = false;
 
 /* two small air puffs fly in from the side, toward the flame */
 function spawnGusts() {
@@ -634,6 +679,17 @@ blowBtn.addEventListener('click', function () {
       smoke.classList.add('show');
       var r = flame.getBoundingClientRect();
       burst(r.left + r.width / 2, r.top + r.height / 2, 26);
+
+      /* birthday pop — only on the real blowout, once per visit */
+      if (!popped) {
+        popped = true;
+        bdayPop.hidden = false;
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            bdayPop.classList.add('show');
+          });
+        });
+      }
     }, 680);
   }
 });
